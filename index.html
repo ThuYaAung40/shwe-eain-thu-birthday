@@ -9,7 +9,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
 :root{--gold:#ffe3a0;--pink:#ffb6cf;--ink:#21163e}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:'Padauk',sans-serif;background:radial-gradient(ellipse at top,#56366f 0,#271c49 48%,#11152f 100%);overflow-x:hidden}
+body{margin:0;min-height:100vh;color:#fff;font-family:'Padauk',sans-serif;background:radial-gradient(ellipse at top,#56366f 0,#271c49 48%,#11152f 100%);overflow-x:hidden} body.locked{overflow:hidden} body.locked main,body.locked .float{display:none} #passcodeScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px} .passcode-card{width:min(100%,360px);padding:32px 24px;text-align:center;border:1px solid #ffffff30;border-radius:26px;background:#ffffff12;backdrop-filter:blur(12px);box-shadow:0 18px 55px #0004} .passcode-icon{font-size:42px;margin-bottom:8px} .passcode-card h1{font-size:28px;margin:8px 0} .passcode-card p{font-size:16px;margin:8px 0 18px} #passcodeInput{width:100%;padding:14px 16px;border:1px solid #ffffff55;border-radius:14px;background:#ffffff18;color:#fff;text-align:center;font:700 24px Poppins,sans-serif;letter-spacing:10px;outline:none} #passcodeInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffe3a033} #passcodeInput::placeholder{color:#ffffff88;letter-spacing:6px} .passcode-card button{width:100%;margin:16px 0 0} #passcodeError{min-height:24px;color:#ffd0dd;font-size:15px;margin:10px 0 0}
 main{max-width:720px;margin:auto;padding:24px 18px 54px;position:relative;z-index:2}
 .screen{display:none;min-height:calc(100vh - 80px);align-items:center;justify-content:center;flex-direction:column;text-align:center;animation:fade .8s ease both}
 .screen.active{display:flex}
@@ -52,10 +52,10 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
 @media(max-width:420px){.card{padding:22px 15px}.cake-area{transform:scale(.9);margin-top:5px;margin-bottom:-8px}}
 </style>
 </head>
-<body>
+<body class="locked"><section id="passcodeScreen" aria-labelledby="passcodeTitle"><form class="passcode-card" onsubmit="unlockBirthday(event)"><div class="passcode-icon" aria-hidden="true">🔒</div><div class="eyebrow">A little surprise</div><h1 id="passcodeTitle">Passcode လေးထည့်ပါ</h1><p>လျှို့ဝှက်နံပါတ် ၄ လုံးကို ရိုက်ထည့်ပေးပါနော် ✨</p><input id="passcodeInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" placeholder="••••" aria-label="Passcode" required autofocus><button type="submit">ဖွင့်မယ် 💝</button><p id="passcodeError" role="alert" aria-live="polite"></p></form></section>
 <div class="float f1">🎈</div><div class="float f2">🎈</div><div class="float f3">✨</div>
 <main>
-<section id="welcome" class="screen active">
+<section id="welcome" class="screen">
   <div class="eyebrow">A little surprise for you</div>
   <div class="decor">🎁 🎈 ✨</div>
   <h1>Happy Birthday!</h1>
@@ -110,7 +110,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
 </section>
 </main>
 <script>
-function showScreen(id){
+function unlockBirthday(event){event.preventDefault();const input=document.getElementById("passcodeInput");const error=document.getElementById("passcodeError");if(input.value==="1999"){document.body.classList.remove("locked");document.getElementById("passcodeScreen").remove();document.getElementById("welcome").classList.add("active");window.scrollTo({top:0,behavior:"instant"});return;}error.textContent="Passcode မှားနေပါတယ်။ ထပ်စမ်းကြည့်ပါနော်။";input.value="";input.focus();} function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
