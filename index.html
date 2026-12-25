@@ -110,7 +110,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
 </section>
 </main>
 <script>
-function unlockBirthday(event){event.preventDefault();const input=document.getElementById("passcodeInput");const error=document.getElementById("passcodeError");if(input.value==="1999"){document.body.classList.remove("locked");document.getElementById("passcodeScreen").remove();document.getElementById("welcome").classList.add("active");window.scrollTo({top:0,behavior:"instant"});return;}error.textContent="Passcode မှားနေပါတယ်။ ထပ်စမ်းကြည့်ပါနော်။";input.value="";input.focus();} function showScreen(id){
+function unlockBirthday(event){event.preventDefault();const input=document.getElementById("passcodeInput");const error=document.getElementById("passcodeError");if(input.value==="1999"){document.body.classList.remove("locked");document.getElementById("passcodeScreen").remove();showScreen("song");playSong();window.scrollTo({top:0,behavior:"instant"});return;}error.textContent="Passcode မှားနေပါတယ်။ ထပ်စမ်းကြည့်ပါနော်။";input.value="";input.focus();} function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
