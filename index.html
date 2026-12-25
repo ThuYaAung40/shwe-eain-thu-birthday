@@ -41,8 +41,8 @@ button.secondary{background:#ffffff18;border:1px solid #ffffff55;color:white}
 .wishline{opacity:0;transform:translateY(12px);animation:reveal .8s forwards;margin:10px 0}
 .wishline:nth-child(2){animation-delay:.8s}.wishline:nth-child(3){animation-delay:1.6s}.wishline:nth-child(4){animation-delay:2.4s}.wishline:nth-child(5){animation-delay:3.2s}
 @keyframes reveal{to{opacity:1;transform:none}}
-#player{display:none;width:100%;margin-top:16px}
-iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+#player{position:fixed;width:1px;height:1px;left:-20px;bottom:-20px;opacity:0;pointer-events:none;overflow:hidden}
+iframe{width:100%;height:100%;border:0}
 .small{font-size:14px;color:#ead9f0}
 .confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:5;animation:fall 4s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
@@ -99,13 +99,11 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
   <div class="eyebrow">Just for your special day</div>
   <div class="decor">🎶 🎂 🎶</div>
   <h2>သီချင်းလေးက မင်းအတွက်ပါ</h2>
-  <p>အောက်က Play ခလုတ်ကိုနှိပ်ပြီး မွေးနေ့သီချင်းလေး နားထောင်လိုက်ပါနော်။ 💗</p>
-  <button id="playBtn" onclick="playSong()">▶ သီချင်းဖွင့်မယ် (Play)</button>
-  <div id="player">
-    <iframe id="songFrame" title="Myanmar birthday song" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p>မွေးနေ့သီချင်းလေးကို နောက်ခံမှာ အလိုအလျောက် ဖွင့်ထားပါတယ်နော်။ 💗</p>
+  <p id="playBtn" class="small">♫ သီချင်းဖွင့်ထားသည်</p>
+  <div id="player" aria-hidden="true">
+    <iframe id="songFrame" title="Background birthday music" allow="autoplay; encrypted-media; picture-in-picture"></iframe>
   </div>
-  <p class="small">YouTube player မပွင့်ပါက အောက်ကလင့်ကိုနှိပ်ပါ။</p>
-  <a href="https://www.youtube.com/watch?v=FFXzBbbqAWo" target="_blank" rel="noopener" style="color:#ffe3a0">YouTube မှာ သီချင်းဖွင့်ရန်</a>
   <div class="card"><h2>Have a wonderful year! 💝</h2><p>ဒီ Surprise လေးက မင်းရဲ့မွေးနေ့မှာ အပြုံးလေးတစ်ပွင့် ဖြစ်စေဖို့ပါ။</p><strong style="color:#ffe3a0">With lots of friendship ♥</strong></div>
 </section>
 </main>
@@ -130,9 +128,14 @@ function lightCandles(){
   confetti();
   setTimeout(()=>showScreen('wishes'),1800);
 }
+function startBackgroundMusic(){
+  const frame=document.getElementById('songFrame');
+  if(!frame.src || frame.src===''){
+    frame.src='https://www.youtube-nocookie.com/embed/FFXzBbbqAWo?autoplay=1&mute=0&rel=0&playsinline=1';
+  }
+}
 function playSong(){
-  document.getElementById('player').style.display='block';
-  document.getElementById('songFrame').src='https://www.youtube-nocookie.com/embed/FFXzBbbqAWo?autoplay=1&rel=0';
+  startBackgroundMusic();
   document.getElementById('playBtn').textContent='♫ သီချင်းဖွင့်ထားသည်';
   document.getElementById('playBtn').disabled=true;
 }
